@@ -14,6 +14,13 @@ import {
 import { FontAwesome } from '@expo/vector-icons';
 import { CustomMiniCardType } from '../../@types/types';
 
+// Display names can be up to 80 characters; keep the tile readable: up to 12 characters, cut at a word when possible.
+const fitTileLabel = (label: string): string => {
+  if (label.length <= 12) return label;
+  const cut = label.lastIndexOf(' ', 12);
+  return `${(cut >= 4 ? label.slice(0, cut) : label.slice(0, 11)).trimEnd()}…`;
+};
+
 /**
  * Interface defining the props for the MiniCard component.
  * 
@@ -300,7 +307,7 @@ const MiniCard: React.FC<MiniCardOptions> = ({
 
   const resolvedInitials = useMemo(() => {
     const rawAvatarLabel = initials?.trim() || name?.trim() || '';
-    return rawAvatarLabel ? rawAvatarLabel.slice(0, 10) : '?';
+    return rawAvatarLabel ? fitTileLabel(rawAvatarLabel) : '?';
   }, [initials, name]);
 
   const resolvedFontSize = useMemo(() => {

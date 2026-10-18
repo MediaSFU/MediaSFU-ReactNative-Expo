@@ -580,7 +580,7 @@ const AudioCard: React.FC<AudioCardOptions> = ({
             />
           ) : (
             <MiniCard
-              initials={name}
+              initials={participant?.displayName || name}
               name={name}
               fontSize={20}
               textColor={textColor}
@@ -609,7 +609,7 @@ const AudioCard: React.FC<AudioCardOptions> = ({
               >
                 <View style={styles.nameColumn}>
                   <Text style={[styles.nameText, { color: textColor }]}>
-                    {name}
+                    {participant?.displayName || name}
                   </Text>
                 </View>
                 {showWaveform && (
