@@ -395,13 +395,20 @@ toggleScreenAudio({ parameters });
 
 `ScreenAudioPlayer` and `ScreenAudioPrompt` are exported if you build your own room UI.
 
-## Screen sharing from Android and iOS with your own capture
+## Screen sharing and virtual backgrounds on Android and iOS
 
-The SDK does not include native screen capture: on Android and iOS the share button reports that screen sharing is not
-available. If your app already captures the screen, for example with an Android MediaProjection foreground service or an
-iOS ReplayKit broadcast extension that produces a react-native-webrtc `MediaStream`, hand it to the room and the SDK
-does the rest: it publishes the stream as a screen share with the usual screen layout, stop handling and, when the
-media server supports it, the stream's audio as screen audio.
+Since 2.10.0 the SDK shares the screen natively (Android MediaProjection, iOS ReplayKit broadcast
+extension) and runs blur and picture backgrounds on the camera (ML Kit on Android, Vision on iOS 15+). The **Share
+Screen** button and **Settings → Virtual Background** work in every prebuilt room. Add the package's config plugin (`"plugins": ["mediasfu-reactnative-expo"]`) and use a development build. Expo Go
+cannot share the screen or run virtual backgrounds, because it cannot load the SDK's native code.
+
+Setup, store notes and the code API: [docs/SCREEN_SHARE_AND_BACKGROUNDS.md](docs/SCREEN_SHARE_AND_BACKGROUNDS.md).
+
+### Your own screen capture
+
+To use a different capture, for example one that also captures system audio, hand it to the room and the SDK does the
+rest: it publishes the stream as a screen share with the usual screen layout, stop handling and, when the media server
+supports it, the stream's audio as screen audio. It replaces the built-in capture on every platform.
 
 ```tsx
 import { Platform } from 'react-native';

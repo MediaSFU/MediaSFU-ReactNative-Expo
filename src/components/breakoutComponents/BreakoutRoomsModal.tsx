@@ -20,6 +20,8 @@ import {
 import { getModalPosition } from '../../methods/utils/getModalPosition';
 import { FontAwesome5 } from "@expo/vector-icons";
 import { Socket } from 'socket.io-client';
+import { extendBreakoutTimer, setBreakoutTimer, validateBreakoutRooms } from 'mediasfu-shared';
+import { BreakoutTimerControls } from './BreakoutTimerControls';
 import { createThemedPickerSelectStyles, getModalBodyTheme } from '../../components_modern/core/modalBodyTheme';
 
 interface EditRoomModalOptions {
@@ -81,6 +83,8 @@ interface EditRoomModalOptions {
  * @property {any} [key: string] - Additional dynamic parameters
  */
 export interface BreakoutRoomsModalParameters {
+  /** Keeps the display type to restore when breakouts end. */
+  updatePrevMeetingDisplayType?: (displayType: string) => void;
   participants: Participant[];
   showAlert?: ShowAlert;
   socket: Socket;
@@ -512,41 +516,25 @@ const BreakoutRoomsModal: React.FC<BreakoutRoomsModalOptions> = ({
     }
   };
 
+  // breakout-rooms-v2: the server's rules and reasons; an edit of running rooms may leave a room empty.
   const validateRooms = (): boolean => {
-    if (breakoutRoomsRef.current.length === 0) {
-      showAlert?.({
-        message: 'There must be at least one room',
-        type: 'danger',
-      });
+    const result = validateBreakoutRooms({
+      rooms: breakoutRoomsRef.current,
+      itemPageLimit,
+      allowEmptyRooms: breakOutRoomStarted && !breakOutRoomEnded,
+    });
+    if (!result.ok) {
+      showAlert?.({ message: result.reason || 'Rooms validation failed', type: 'danger' });
       return false;
     }
-
-    for (let room of breakoutRoomsRef.current) {
-      if (room.length === 0) {
-        showAlert?.({ message: 'Rooms must not be empty', type: 'danger' });
-        return false;
-      }
-
-      const participantNames = room.map((p) => p.name);
-      const uniqueNames = new Set(participantNames);
-      if (participantNames.length !== uniqueNames.size) {
-        showAlert?.({
-          message: 'Duplicate participant names in a room',
-          type: 'danger',
-        });
-        return false;
-      }
-
-      if (room.length > itemPageLimit) {
-        showAlert?.({
-          message: 'A room exceeds the participant limit',
-          type: 'danger',
-        });
-        return false;
-      }
-    }
-
     return true;
+  };
+
+  // breakout-rooms-v2: optional timer length for a new start (0 = no timer).
+  const [durationSeconds, setDurationSeconds] = useState<number>(0);
+
+  const handleExtendTimer = (addSeconds: number) => {
+    extendBreakoutTimer({ socket, roomName, addSeconds, showAlert });
   };
 
   const handleStartBreakout = () => {
@@ -573,10 +561,18 @@ const BreakoutRoomsModal: React.FC<BreakoutRoomsModalOptions> = ({
           breakoutRooms: filteredBreakoutRooms,
           newParticipantAction,
           roomName,
+          ...(emitName === 'startBreakout' && durationSeconds > 0 ? { durationSeconds } : {}),
         },
-        (response: { success: boolean; reason: string }) => {
+        (response: { success: boolean; reason: string; endsAt?: number; serverNow?: number }) => {
           if (response.success) {
             showAlert?.({ message: 'Breakout rooms active', type: 'success' });
+            if (emitName === 'startBreakout') {
+              // The broadcast that follows sees breakouts already started, so keep the display type here.
+              parameters.updatePrevMeetingDisplayType?.(meetingDisplayType);
+              if (response.endsAt) {
+                setBreakoutTimer({ endsAt: response.endsAt, serverNow: response.serverNow, timerSeconds: durationSeconds });
+              }
+            }
             updateBreakOutRoomStarted(true);
             updateBreakOutRoomEnded(false);
             onBreakoutRoomsClose();
@@ -819,6 +815,14 @@ const BreakoutRoomsModal: React.FC<BreakoutRoomsModalOptions> = ({
           </View>
         )}
         ListFooterComponent={
+          <View>
+          <BreakoutTimerControls
+            running={breakOutRoomStarted && !breakOutRoomEnded}
+            durationSeconds={durationSeconds}
+            onDurationChange={setDurationSeconds}
+            onExtend={handleExtendTimer}
+            isDarkMode={isDarkMode}
+          />
           <View style={styles.buttonGroup}>
             {startBreakoutButtonVisible && (
               <Pressable
@@ -851,6 +855,7 @@ const BreakoutRoomsModal: React.FC<BreakoutRoomsModalOptions> = ({
                 <FontAwesome5 name="stop" size={16} color="red" />
               </Pressable>
             )}
+          </View>
           </View>
         }
       />

@@ -1,6 +1,6 @@
 {
   "name": "mediasfu-reactnative-expo",
-  "version": "2.6.2",
+  "version": "2.10.0",
   "private": false,
   "main": "dist/main.js",
   "module": "dist/main.js",
@@ -21,7 +21,15 @@
     "dist/",
     "README.md",
     "plugins/",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "app.plugin.js",
+    "native/android/build.gradle",
+    "native/android/consumer-rules.pro",
+    "native/android/src/",
+    "native/ios/",
+    "mediasfu-reactnative-expo.podspec",
+    "react-native.config.js",
+    "docs/SCREEN_SHARE_AND_BACKGROUNDS.md"
   ],
   "types": "dist/types/main.d.ts",
   "exports": {
@@ -165,7 +173,7 @@
     "expo-font": "~57.0.1",
     "expo-linking": "~57.0.4",
     "expo-splash-screen": ">=57.0.0 <58.0.0",
-    "mediasfu-shared": "^1.3.0",
+    "mediasfu-shared": "^1.6.0",
     "react-native-screens": "~4.26.0"
   },
   "devDependencies": {

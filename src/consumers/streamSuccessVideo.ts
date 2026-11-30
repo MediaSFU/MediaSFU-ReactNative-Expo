@@ -1,4 +1,5 @@
 import { streamSuccessVideo as sharedStreamSuccessVideo } from 'mediasfu-shared';
+import { applyStoredNativeVirtualBackground } from '../methods/utils/nativeVirtualBackground';
 import type {
   Device, Producer, ProducerOptions
 } from 'mediasoup-client/types';
@@ -74,6 +75,8 @@ export const streamSuccessVideo: StreamSuccessVideoType = async ({
   stream,
   parameters,
 }): Promise<void> => {
+  // Android/iOS: a background chosen earlier this session follows the new camera track.
+  applyStoredNativeVirtualBackground(stream);
   await (sharedStreamSuccessVideo as unknown as (options: {
     stream: MediaStream;
     parameters: StreamSuccessVideoParameters & {
