@@ -1,7 +1,11 @@
 # Changelog
 
-## 2.13.0 — 2026-12-23
+## 3.0.0 — 2026-12-23
 
+- **Expo 57 and 58.**
+- **An install that starts.** The README's line lists every part Expo has to pick a version for. With `npm install` alone, npm mixed parts of Expo 58 into an Expo 57 app, and it did not start.
+- **Fourteen packages fewer to install,** which the SDK did not use: `expo-router`, `expo-web-browser`, `expo-linking`, `expo-splash-screen`, `expo-dev-client`, `expo-asset`, `expo-font`, `@expo/metro-runtime`, `@react-native-community/slider`, `react-native-screens`, `react-color`, `react-dom`, `react-native-web` and `react-native-webrtc-web-shim`.
+- **Upgrading from 2.x:** your code stays as it is. If your own code uses one of these packages, check that your `package.json` lists it.
 - **You are told why a room did not start.** The new option `onPreJoinError` says what went wrong when a room could not be created or joined. Before, an app without our form got no message at all. Without a listener, the reason goes to the console.
 - **You are told when the call is over.** The new option `onRoomEnded` runs once when this person is out of the room: they left, were removed, or the room ended.
 - **No endless loading screen** when your own join function throws, or when the server at `localLink` is not reached.
@@ -9,7 +13,6 @@
 - **Clear hints while you build.** The console now says when the API key is missing or still a placeholder, when a room without our form was given nothing to start, and when the first page does not match the options.
 - **Explanations in your editor.** The package now ships the explanations of its options, functions and types.
 - **Every create is its own room.** Two hosts with the same name who start a room in the same minute no longer land in one room. When the connection drops before the answer arrives, trying again gives you the room that was already made, not a second one. For retries of your own, `createRoomOnMediaSFU` takes an optional `idempotencyKey`: the same key returns the same room for 24 hours.
-- **An install line that keeps working.** The README uses `npx expo install`, so Expo picks the versions that fit, and npm no longer picks a version of `react-native-reanimated` that needs a newer React Native.
 - Requires `mediasfu-shared` 1.9.0.
 
 ## 2.12.0 — 2026-12-11

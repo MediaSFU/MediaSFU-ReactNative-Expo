@@ -1,6 +1,6 @@
 # MediaSFU React Native Expo SDK
 
-Build Expo 57 meeting, webinar, broadcast, and chat experiences with
+Build Expo meeting, webinar, broadcast, and chat experiences with
 `mediasfu-reactnative-expo`. The package supports iOS, Android, and Expo
 web and includes prebuilt rooms, UI overrides, and lower-level media operations.
 
@@ -75,16 +75,19 @@ $0.25 a minute. On any paid plan, and we turn it on for your account when you as
 ## Install
 
 ```bash
-npx create-expo-app@latest my-room --template blank-typescript@sdk-57
+npx create-expo-app@latest my-room --template blank-typescript
 cd my-room
-npx expo install mediasfu-reactnative-expo expo-dev-client react-dom \
-  react-native-reanimated react-native-worklets
+npx expo install mediasfu-reactnative-expo expo-dev-client expo-asset expo-audio expo-camera \
+  expo-clipboard expo-constants expo-font expo-image-manipulator expo-image-picker \
+  expo-screen-orientation @expo/vector-icons @react-native-async-storage/async-storage \
+  @react-native-picker/picker react-native-gesture-handler react-native-reanimated \
+  react-native-safe-area-context react-native-worklets
 ```
 
-Use `npx expo install`, not `npm install`: Expo then picks the versions that fit your app.
+Works with Expo 57 and 58. Use `npx expo install`, not `npm install`, and keep the whole list: Expo then picks the
+versions that fit your app. npm alone mixes parts of different Expo versions, and the app does not start.
 
-This release targets Expo 57, React Native 0.86, React 19.2, and Node.js
-22.11 or newer. Use an Expo development build for native WebRTC features;
+Needs Node.js 22.11 or newer. Use an Expo development build for native WebRTC features;
 Expo Go does not contain every native module required by a real-time media app.
 
 ## Configure camera and microphone access

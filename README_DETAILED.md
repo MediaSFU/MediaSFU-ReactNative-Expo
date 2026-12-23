@@ -545,13 +545,16 @@ Instructions on how to install the module using npm.
 ### 1. Add the Package to Your Project
 
 ```bash
-npx create-expo-app@latest my-room --template blank-typescript@sdk-57
+npx create-expo-app@latest my-room --template blank-typescript
 cd my-room
-npx expo install mediasfu-reactnative-expo expo-dev-client react-dom \
-  react-native-reanimated react-native-worklets
+npx expo install mediasfu-reactnative-expo expo-dev-client expo-asset expo-audio expo-camera \
+  expo-clipboard expo-constants expo-font expo-image-manipulator expo-image-picker \
+  expo-screen-orientation @expo/vector-icons @react-native-async-storage/async-storage \
+  @react-native-picker/picker react-native-gesture-handler react-native-reanimated \
+  react-native-safe-area-context react-native-worklets
 ```
 
-Use `npx expo install`, not `npm install`: Expo then picks the versions that fit your app. This release is for Expo 57.
+Use `npx expo install`, not `npm install`: Expo then picks the versions that fit your app. This release is for Expo 57 and 58.
 
 ### 2.1 Obtain an API Key (If Required) 
    You can get your API key by signing up or logging into your account at [mediasfu.com](https://www.mediasfu.com/).
