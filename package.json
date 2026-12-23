@@ -1,6 +1,6 @@
 {
   "name": "mediasfu-reactnative-expo",
-  "version": "2.12.0",
+  "version": "2.13.0",
   "private": false,
   "main": "dist/main.js",
   "module": "dist/main.js",
@@ -45,6 +45,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
+    "prepack": "node tests/readmeSignLanguage.test.cjs",
     "start": "expo start ./example --dev-client",
     "android": "expo run:android ./example",
     "ios": "expo run:ios ./example",
@@ -52,7 +53,7 @@
     "app:prebuild": "expo prebuild ./example",
     "build": "npm run build:clean && npm run build:ts && npm run build:metadata",
     "build:clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
-    "build:ts": "tsc --project tsconfig.build.json",
+    "build:ts": "tsc --project tsconfig.build.json && tsc --project tsconfig.build.json --emitDeclarationOnly --removeComments false",
     "build:metadata": "node ./scripts/write-dist-package-metadata.mjs",
     "check:package-declarations": "node ./scripts/check-package-declarations.mjs",
     "check:package-entry": "node ./scripts/check-package-entry.mjs",
@@ -173,7 +174,7 @@
     "expo-font": "~57.0.1",
     "expo-linking": "~57.0.4",
     "expo-splash-screen": ">=57.0.0 <58.0.0",
-    "mediasfu-shared": "^1.8.0",
+    "mediasfu-shared": "^1.9.0",
     "react-native-screens": "~4.26.0"
   },
   "devDependencies": {
