@@ -4,7 +4,7 @@
 
 > This extended manual preserves legacy examples for migration context. Use [README.md](README.md) and [HEADLESS_GUIDE.md](HEADLESS_GUIDE.md) for the current production-safe path; older client-side credential snippets are local-development placeholders only.
 
-**mediasfu-reactnative-expo** is the Expo-managed React Native WebRTC SDK for video conferencing, webinars, live streaming, broadcast, screen sharing, whiteboard, chat, recording, live subtitles, translation, and AI agent rooms on iOS, Android, and web — powered by MediaSFU Cloud or your self-hosted MediaSFU Open server. Install with `npm install mediasfu-reactnative-expo`.
+**mediasfu-reactnative-expo** is the Expo-managed React Native WebRTC SDK for video conferencing, webinars, live streaming, broadcast, screen sharing, whiteboard, chat, recording, live subtitles, translation, and AI agent rooms on iOS, Android, and web — powered by MediaSFU Cloud or your self-hosted MediaSFU Open server. [Install it](./README.md#install) with one line.
 
 ---
 
@@ -59,11 +59,7 @@ Use this package when you want one of these paths:
 
 ## Start Here
 
-**1. Install**
-
-```bash
-npm install mediasfu-reactnative-expo
-```
+**1. Install** the package together with the parts Expo picks a version for: copy the line from [README.md](./README.md#install).
 
 **2. Import & Render**
 
@@ -679,9 +675,7 @@ Get your first MediaSFU app running in just a few minutes with React Native Expo
 
 ### Step 1: Install the Package
 
-```bash
-npm install mediasfu-reactnative-expo
-```
+Copy the install line from [README.md](./README.md#install).
 
 ### Step 2: Import and Use
 
