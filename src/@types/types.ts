@@ -1,5 +1,6 @@
 
 
+import type { SignAssistRequest } from 'mediasfu-shared';
 import type {
   ComponentProps,
   ComponentType,
@@ -802,6 +803,18 @@ export interface CreateMediaSFURoomOptions {
   regionStrict?: boolean;
   /** Turn the room's waiting room on: participants wait until the host admits them. Default false. */
   waitRoom?: boolean;
+  /**
+   * Ask for the sign-language assistant in this room (MediaSFU Cloud, production API key). `true` reads the creating
+   * user's signing; an object picks who is read and what the assistant adds. Billed per started minute from the
+   * account's sign credit only. Without enough credit the create is refused (`code: 'SIGN_CREDITS_REQUIRED'`) unless
+   * `required: false`, in which case the room opens and `signAssist.state` is `'refused'` with the reason.
+   */
+  signAssist?: SignAssistRequest;
+  /**
+   * Fields to send beside the typed ones, for server fields this SDK does not type yet. Typed fields that are set win;
+   * `action`, `userName`, `meetingID` and the credentials can never be set here. The server validates them.
+   */
+  extra?: Record<string, unknown>;
 }
 
 export interface JoinMediaSFURoomOptions {
@@ -809,6 +822,8 @@ export interface JoinMediaSFURoomOptions {
   meetingID: string; // The meeting ID
   userName: string; // Username of the room host
   secureCode?: string; // Secure code for the room host; optional and needed for sipOnly rooms
+  /** Fields to send beside the typed ones (see `CreateMediaSFURoomOptions.extra`). */
+  extra?: Record<string, unknown>;
 }
 
 export interface ResponseJoinLocalRoom {

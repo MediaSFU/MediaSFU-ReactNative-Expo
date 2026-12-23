@@ -7539,9 +7539,10 @@ const MediasfuGeneric: React.FC<MediasfuGenericOptions> = ({
 
         socketDefault.on(
           "meetingTimeRemaining",
-          async ({ timeRemaining }: { timeRemaining: number }) => {
+          async ({ timeRemaining, reason }: { timeRemaining: number; reason?: string }) => {
             await meetingTimeRemaining({
               timeRemaining,
+              reason,
               showAlert,
               eventType: eventType.current,
             });
