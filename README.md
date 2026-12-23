@@ -67,7 +67,8 @@ await stopSignAssistOnMediaSFU({ roomName, ...account });
 `signers` are the user names whose signing is read. For BSL, use `signLanguage: 'bfi'` with `signers: []`: the avatar signs
 what is said.
 
-In meetings from $0.06 a minute, on any paid plan. We turn it on for your account when you ask.
+In meetings from $0.06 a minute for the avatar alone. This example, with one person signing, the avatar and the voice, is
+$0.25 a minute. On any paid plan, and we turn it on for your account when you ask. [All prices](https://mediasfu.com/docs/usage/sign-assist-pricing/)
 
 **[See it](https://mediasfu.com/sign-language)** · **[API](https://mediasfu.com/sign-language-api)** · **[Guide](https://mediasfu.com/docs/usage/sign-assist/)** · **[Request access](https://mediasfu.com/support)**
 
@@ -76,9 +77,11 @@ In meetings from $0.06 a minute, on any paid plan. We turn it on for your accoun
 ```bash
 npx create-expo-app@latest my-room --template blank-typescript@sdk-57
 cd my-room
-npm install mediasfu-reactnative-expo expo-dev-client react-dom@19.2.3 \
-  react-native-reanimated@4.5.1 react-native-worklets@0.10.1
+npx expo install mediasfu-reactnative-expo expo-dev-client react-dom \
+  react-native-reanimated react-native-worklets
 ```
+
+Use `npx expo install`, not `npm install`: Expo then picks the versions that fit your app.
 
 This release targets Expo 57, React Native 0.86, React 19.2, and Node.js
 22.11 or newer. Use an Expo development build for native WebRTC features;
