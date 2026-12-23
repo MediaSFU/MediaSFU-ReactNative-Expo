@@ -880,6 +880,12 @@ const MediasfuGeneric: React.FC<MediasfuGenericOptions> = ({
   const wasInRoom = useRef(false);
   const onRoomEndedRef = useRef(onRoomEnded);
   onRoomEndedRef.current = onRoomEnded;
+  // Back from a room, nothing starts by itself: that would create another room, and bill it.
+  // An app that only joins and doesn't listen for the end keeps coming back in, as before.
+  const cameBack = useRef(false);
+  if (validated) cameBack.current = false;
+  else if (wasInRoom.current) cameBack.current = true;
+  const waits = cameBack.current && (Boolean(onRoomEnded) || noUIPreJoinOptions?.action === 'create');
   useEffect(() => {
     if (validated) {
       wasInRoom.current = true;
@@ -6989,9 +6995,10 @@ const MediasfuGeneric: React.FC<MediasfuGenericOptions> = ({
           });
         });
 
-        socketDefault.on("disconnect", async () => {
+        socketDefault.on("disconnect", async (reason?: string) => {
           await disconnect({
-            showAlert,
+            // Left, or ended by the host: the app was told by onRoomEnded. A lost connection still gets the message.
+            showAlert: onRoomEndedRef.current && reason?.startsWith("io ") ? undefined : showAlert,
             redirectURL: redirectURL.current,
             onWeb: true,
             updateValidated,
@@ -7933,7 +7940,7 @@ const MediasfuGeneric: React.FC<MediasfuGenericOptions> = ({
       {/* MainContainerComponent displays the room and controls */}
       {/* WelcomePage is for authentication of room credentials */}
 
-      {!validated ? (
+      {!validated ? (waits && !renderSurface ? null :
         <PrejoinPage
           parameters={{
             imgSrc,
@@ -7955,7 +7962,7 @@ const MediasfuGeneric: React.FC<MediasfuGenericOptions> = ({
           connectMediaSFU={connectMediaSFU}
           returnUI={renderSurface}
           noUIPreJoinOptions={noUIPreJoinOptions}
-          autoProceedPreJoin={autoProceedPreJoin}
+          autoProceedPreJoin={autoProceedPreJoin && !waits}
           joinMediaSFURoom={joinMediaSFURoom}
           createMediaSFURoom={createMediaSFURoom}
           onPreJoinError={onPreJoinError}
