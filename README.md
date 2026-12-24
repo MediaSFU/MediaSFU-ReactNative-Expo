@@ -119,6 +119,8 @@ Create a development build after changing native permissions:
 npx expo run:android
 ```
 
+On Windows, see [Building for Android on Windows](#building-for-android-on-windows) if the build stops.
+
 On macOS, use `npx expo run:ios`. Test microphone, camera, audio routing,
 backgrounding, and screen capture on physical devices before release.
 
@@ -870,6 +872,23 @@ membership and pauses/resumes consumers for the participant's active room.
 | A message ending in "Access denied by host." | The host has restricted that action for participants. | Ask the host to change the participant's permissions. |
 | "Screen share is not allowed when whiteboard is active" | Screen sharing and the whiteboard cannot run at the same time. | Close the whiteboard, then start screen sharing. |
 | Your own Jest test stops with "Cannot use import statement outside a module" | The SDK is written in ES modules, which Jest does not read inside `node_modules`, and a real room needs a phone. | Put a stand-in at the top of the test: `jest.mock('mediasfu-reactnative-expo', () => ({ MediasfuRoom: () => null }));` |
+
+After updating the SDK, delete `android/app/build/generated/assets` (or run `gradlew clean`) before a release build.
+Otherwise the app can keep the JavaScript of the version before.
+
+### Building for Android on Windows
+
+If the build stops with `ninja: error: mkdir(...): No such file or directory`, some file paths are longer than Windows
+allows by default. Once per computer: switch on long paths in Windows, and install CMake 4.1.1 or newer (it brings ninja
+1.12.1) in Android Studio (SDK Manager, SDK Tools, Show Package Details). Then add this to `defaultConfig` in
+`android/app/build.gradle`, with your own user name:
+
+```gradle
+externalNativeBuild { cmake { arguments "-DCMAKE_MAKE_PROGRAM=C:/Users/YOU/AppData/Local/Android/Sdk/cmake/4.1.1/bin/ninja.exe", "-DCMAKE_OBJECT_PATH_MAX=1024" } }
+```
+
+`npx expo prebuild --clean` writes that file again, so add the line again after it. Builds on a Mac, on Linux or in Expo's
+cloud don't need this.
 
 ## Support
 

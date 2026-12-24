@@ -10,7 +10,7 @@
 - **Leaving the screen leaves the call.** When your app takes `MediasfuRoom`, or the `engine` of `useMediasfuRoom`, off the screen, the microphone, the camera and the connection stop, and the others see it at once. A host who leaves this way does not end the room. `ModernMediasfuGeneric` and `MediasfuGeneric` do it with the new option `leaveOnUnmount`.
 - **Draw the Create / Join form yourself:** `PreJoinPage` takes `renderForm` and `prefill`; the requests stay its own.
 - **Expo 57 and 58.**
-- **An install that starts.** The README's line lists every part Expo has to pick a version for. With `npm install` alone, npm mixed parts of Expo 58 into an Expo 57 app, and it did not start.
+- **An install that starts.** The README's line lists every part Expo has to pick a version for. With `npm install` alone, npm mixed parts of Expo 58 into an Expo 57 app, and it did not start. The README also says what an Android build on Windows needs.
 - **Fourteen packages fewer to install,** which the SDK did not use: `expo-router`, `expo-web-browser`, `expo-linking`, `expo-splash-screen`, `expo-dev-client`, `expo-asset`, `expo-font`, `@expo/metro-runtime`, `@react-native-community/slider`, `react-native-screens`, `react-color`, `react-dom`, `react-native-web` and `react-native-webrtc-web-shim`.
 - **Upgrading from 2.x:** your code stays as it is. If your own code uses one of these packages, check that your `package.json` lists it.
 - **You are told why a room did not start.** The new option `onPreJoinError` says what went wrong when a room could not be created or joined. Before, an app without our form got no message at all. Without a listener, the reason goes to the console.
