@@ -7,7 +7,7 @@
 - **At home on a phone.** A room with `config` keeps clear of the notch and the home bar, moves the form and the chat above the keyboard, and on Android the back button closes an open window first and asks before leaving.
 - **`useMediasfuRoom` for your own screens:** the people, their video, the controls and the error in one hook, with nothing to connect.
 - **A failed join is reported as one.** When the media server refuses or can't be reached, `onPreJoinError` now runs, with the server's code and status when it sent them, and `onRoomEnded` does not. This holds for all the rooms: Generic, Conference, Webinar, Broadcast and Chat.
-- **Leaving the screen leaves the call.** When your app takes `MediasfuRoom`, or the `engine` of `useMediasfuRoom`, off the screen, the microphone, the camera and the connection stop. `ModernMediasfuGeneric` and `MediasfuGeneric` do it with the new option `leaveOnUnmount`.
+- **Leaving the screen leaves the call.** When your app takes `MediasfuRoom`, or the `engine` of `useMediasfuRoom`, off the screen, the microphone, the camera and the connection stop, and the others see it at once. A host who leaves this way does not end the room. `ModernMediasfuGeneric` and `MediasfuGeneric` do it with the new option `leaveOnUnmount`.
 - **Draw the Create / Join form yourself:** `PreJoinPage` takes `renderForm` and `prefill`; the requests stay its own.
 - **Expo 57 and 58.**
 - **An install that starts.** The README's line lists every part Expo has to pick a version for. With `npm install` alone, npm mixed parts of Expo 58 into an Expo 57 app, and it did not start.
