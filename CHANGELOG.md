@@ -2,6 +2,12 @@
 
 ## 3.0.0 — 2026-12-23
 
+- **A room in one line.** `<MediasfuRoom room="p12345678" name="ava" server="https://your-app.com/api/mediasfu" />` joins at once, shows what is happening before and after the call, and keeps your key on your server. Leave out `room` to create one, leave out `name` for the form. `preset` picks a call, meeting, webinar, broadcast or audio room.
+- **`config` for the usual changes:** your logo (also `require('./logo.png')`), two colors, the buttons to hide, light or dark, and whether the microphone and camera start on. It works on `MediasfuRoom`, `ModernMediasfuGeneric` and `MediasfuGeneric`. Without it, nothing looks different.
+- **At home on a phone.** A room with `config` keeps clear of the notch and the home bar, moves the form and the chat above the keyboard, and on Android the back button closes an open window first and asks before leaving.
+- **`useMediasfuRoom` for your own screens:** the people, their video, the controls and the error in one hook, with nothing to connect.
+- **A failed join is reported as one.** When the media server refuses or can't be reached, `onPreJoinError` now runs, with the server's code and status when it sent them, and `onRoomEnded` does not.
+- **Draw the Create / Join form yourself:** `PreJoinPage` takes `renderForm` and `prefill`; the requests stay its own.
 - **Expo 57 and 58.**
 - **An install that starts.** The README's line lists every part Expo has to pick a version for. With `npm install` alone, npm mixed parts of Expo 58 into an Expo 57 app, and it did not start.
 - **Fourteen packages fewer to install,** which the SDK did not use: `expo-router`, `expo-web-browser`, `expo-linking`, `expo-splash-screen`, `expo-dev-client`, `expo-asset`, `expo-font`, `@expo/metro-runtime`, `@react-native-community/slider`, `react-native-screens`, `react-color`, `react-dom`, `react-native-web` and `react-native-webrtc-web-shim`.

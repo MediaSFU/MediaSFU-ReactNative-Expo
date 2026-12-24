@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { FontAwesome5 } from '@expo/vector-icons';
+import { paint } from '../../components_modern/core/roomColors';
 
 /**
  * Interface defining the props for the MeetingIdComponent.
@@ -48,7 +49,7 @@ export interface MeetingIdComponentOptions {
 const MeetingIdComponent: React.FC<MeetingIdComponentOptions> = ({ meetingID = '', isDarkMode }) => {
   const themed = typeof isDarkMode === 'boolean';
   const textColor = themed ? (isDarkMode ? '#f8fafc' : '#0f172a') : '#000000';
-  const inputBackgroundColor = themed ? (isDarkMode ? '#1e293b' : '#ffffff') : '#f0f0f0';
+  const inputBackgroundColor = themed ? (isDarkMode ? paint('#1e293b') : '#ffffff') : '#f0f0f0';
   const inputBorderColor = themed ? (isDarkMode ? 'rgba(226, 232, 240, 0.22)' : 'rgba(71, 85, 105, 0.28)') : 'gray';
   /**
    * Copies the meeting ID to the clipboard and alerts the user.

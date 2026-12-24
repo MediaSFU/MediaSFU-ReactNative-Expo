@@ -30,6 +30,8 @@ import { FontAwesome5 } from "@expo/vector-icons";
  * @property {boolean} [disabled] - Whether button is disabled
  */
 export interface ButtonTouch {
+  /** What the button is for. `config.hide` finds it by this. */
+  part?: string;
   name?: string;
   icon?: keyof typeof FontAwesome5.glyphMap;
   alternateIcon?: keyof typeof FontAwesome5.glyphMap;
@@ -78,6 +80,8 @@ export interface ButtonTouch {
  * @property {function} [renderContainer] - Optional custom renderer for outer container (receives defaultContainer and dimensions)
  */
 export interface ControlButtonsComponentTouchOptions {
+  /** Extra styles for every button. */
+  buttonStyle?: StyleProp<ViewStyle>;
   buttons: ButtonTouch[];
   position?: "left" | "right" | "middle";
   location?: "top" | "bottom" | "center";
@@ -281,6 +285,7 @@ const ControlButtonsComponentTouch: React.FC<
   location = "top",
   direction = "horizontal",
   buttonsContainerStyle,
+  buttonStyle,
   showAspect = false,
   style,
   renderContent,
@@ -341,6 +346,7 @@ const ControlButtonsComponentTouch: React.FC<
           display: button.show ? "flex" : "none",
         },
         direction === "vertical" && styles.verticalButton,
+        buttonStyle,
       ]}
       onPress={button.onPress}
       disabled={button.disabled}

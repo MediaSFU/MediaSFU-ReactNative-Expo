@@ -32,6 +32,8 @@ import { FontAwesome5 } from "@expo/vector-icons";
  * @property {boolean} [show] - Whether to show the button
  */
 export interface Button {
+  /** What the button is for. `config.hide` finds it by this. */
+  part?: string;
   name?: string;
   icon?: string;
   alternateIcon?: string;
@@ -350,7 +352,7 @@ const ControlButtonsComponent: React.FC<ControlButtonsComponentOptions> = ({
         onPress={button.onPress}
         disabled={button.disabled}
         accessibilityRole="button"
-        accessibilityLabel={button.accessibilityLabel || button.name}
+        accessibilityLabel={button.accessibilityLabel || button.name || button.icon}
       >
         <View style={styles.buttonContent}>
           {iconNode}

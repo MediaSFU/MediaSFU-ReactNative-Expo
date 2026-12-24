@@ -23,6 +23,8 @@ import { Socket } from 'socket.io-client';
 import { extendBreakoutTimer, setBreakoutTimer, validateBreakoutRooms } from 'mediasfu-shared';
 import { BreakoutTimerControls } from './BreakoutTimerControls';
 import { createThemedPickerSelectStyles, getModalBodyTheme } from '../../components_modern/core/modalBodyTheme';
+import { paint } from '../../components_modern/core/roomColors';
+import { useRoomLook } from '../../components_modern/core/roomLook';
 
 interface EditRoomModalOptions {
   editRoomModalVisible: boolean;
@@ -216,7 +218,7 @@ const EditRoomModal: React.FC<EditRoomModalOptions> = ({
       onRequestClose={() => setEditRoomModalVisible(false)}
     >
       <View style={styles.modalContainer}>
-        <View style={[styles.modalContent, shouldUseModernTheme ? { backgroundColor: '#0f172a', borderColor: theme.borderColor } : null]}>
+        <View style={[styles.modalContent, shouldUseModernTheme ? { backgroundColor: paint('#0f172a'), borderColor: theme.borderColor } : null]}>
           <View style={styles.modalHeader}>
             <Text style={[styles.modalTitle, { color: theme.textColor }]}>
               Edit Room {currentRoomIndex + 1} <FontAwesome5 name="pen" color={theme.iconColor} />
@@ -692,6 +694,15 @@ const BreakoutRoomsModal: React.FC<BreakoutRoomsModalOptions> = ({
   const dimensions = { width: modalWidth, height: 0 };
   const theme = getModalBodyTheme(isDarkMode);
   const shouldUseModernTheme = typeof isDarkMode === 'boolean';
+  const own = useRoomLook() ? {
+    icon: theme.textColor,
+    text: { color: theme.textColor },
+    input: { color: theme.inputTextColor, backgroundColor: theme.inputBackgroundColor, borderColor: theme.borderColor },
+    button: { backgroundColor: theme.badgeBackgroundColor },
+    card: { backgroundColor: theme.rowBackgroundColor },
+    cardBody: { borderTopColor: theme.dividerColor },
+    listItem: { borderBottomColor: theme.dividerColor },
+  } : {};
   const themedPickerSelectStyles = createThemedPickerSelectStyles(theme);
 
   const defaultContent = (
@@ -725,30 +736,30 @@ const BreakoutRoomsModal: React.FC<BreakoutRoomsModalOptions> = ({
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               <View style={styles.buttonGroup}>
                 <Pressable
-                  style={styles.button}
+                  style={[styles.button, own.button]}
                   onPress={handleRandomAssign}
                 >
-                  <FontAwesome5 name="random" size={20} color="#fff" />
-                  <Text style={styles.buttonText}>Random</Text>
+                  <FontAwesome5 name="random" size={20} color={own.icon ?? "#fff"} />
+                  <Text style={[styles.buttonText, own.text]}>Random</Text>
                 </Pressable>
                 <Pressable
-                  style={styles.button}
+                  style={[styles.button, own.button]}
                   onPress={handleManualAssign}
                 >
                   <FontAwesome5
                     name="hand-pointer"
                     size={20}
-                    color="#fff"
+                    color={own.icon ?? "#fff"}
                   />
-                  <Text style={styles.buttonText}>Manual</Text>
+                  <Text style={[styles.buttonText, own.text]}>Manual</Text>
                 </Pressable>
-                <Pressable style={styles.button} onPress={handleAddRoom}>
-                  <FontAwesome5 name="plus" size={20} color="#fff" />
-                  <Text style={styles.buttonText}>Add Room</Text>
+                <Pressable style={[styles.button, own.button]} onPress={handleAddRoom}>
+                  <FontAwesome5 name="plus" size={20} color={own.icon ?? "#fff"} />
+                  <Text style={[styles.buttonText, own.text]}>Add Room</Text>
                 </Pressable>
-                <Pressable style={styles.button} onPress={handleSaveRooms}>
-                  <FontAwesome5 name="save" size={20} color="#fff" />
-                  <Text style={styles.buttonText}>Save Rooms</Text>
+                <Pressable style={[styles.button, own.button]} onPress={handleSaveRooms}>
+                  <FontAwesome5 name="save" size={20} color={own.icon ?? "#fff"} />
+                  <Text style={[styles.buttonText, own.text]}>Save Rooms</Text>
                 </Pressable>
               </View>
             </ScrollView>
@@ -826,10 +837,10 @@ const BreakoutRoomsModal: React.FC<BreakoutRoomsModalOptions> = ({
           <View style={styles.buttonGroup}>
             {startBreakoutButtonVisible && (
               <Pressable
-                style={styles.button}
+                style={[styles.button, own.button]}
                 onPress={handleStartBreakout}
               >
-                <Text style={styles.buttonText}>
+                <Text style={[styles.buttonText, own.text]}>
                   {breakOutRoomStarted && !breakOutRoomEnded
                     ? 'Update Breakout'
                     : 'Start Breakout'}
@@ -850,8 +861,8 @@ const BreakoutRoomsModal: React.FC<BreakoutRoomsModalOptions> = ({
               </Pressable>
             )}
             {stopBreakoutButtonVisible && (
-              <Pressable style={styles.button} onPress={handleStopBreakout}>
-                <Text style={styles.buttonText}>Stop Breakout</Text>
+              <Pressable style={[styles.button, own.button]} onPress={handleStopBreakout}>
+                <Text style={[styles.buttonText, own.text]}>Stop Breakout</Text>
                 <FontAwesome5 name="stop" size={16} color="red" />
               </Pressable>
             )}

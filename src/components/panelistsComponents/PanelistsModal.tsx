@@ -16,6 +16,7 @@ import { addPanelist, removePanelist } from '../../methods/panelistsMethods/upda
 import { focusPanelists } from '../../methods/panelistsMethods/focusPanelists';
 import { getModalPosition } from '../../methods/utils/getModalPosition';
 import { getModalBodyTheme } from '../../components_modern/core/modalBodyTheme';
+import { paint, paintStyles } from '../../components_modern/core/roomColors';
 
 export interface PanelistsModalParameters {
   participants: Participant[];
@@ -62,6 +63,7 @@ const PanelistsModal: React.FC<PanelistsModalOptions> = ({
   renderMode = 'modal',
   renderContainer,
 }) => {
+  const styles = paintStyles(sheet);
   const theme = getModalBodyTheme(isDarkMode);
   const {
     participants: initialParticipants,
@@ -254,7 +256,7 @@ const PanelistsModal: React.FC<PanelistsModalOptions> = ({
                     <View key={p.id || p.name} style={[styles.participantItem, { backgroundColor: theme.rowBackgroundColor }]}> 
                       <Text style={[styles.participantName, { color: theme.textColor }]}>{p.name}</Text>
                       <TouchableOpacity style={styles.actionBtn} onPress={() => onAdd(p)}>
-                        <FontAwesome5 name="plus" size={12} color="#22d3ee" />
+                        <FontAwesome5 name="plus" size={12} color={paint('#22d3ee')} />
                       </TouchableOpacity>
                     </View>
                   ))
@@ -288,7 +290,7 @@ const PanelistsModal: React.FC<PanelistsModalOptions> = ({
     : defaultContainer;
 };
 
-const styles = StyleSheet.create({
+const sheet = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.55)', justifyContent: 'center', alignItems: 'center' },
   modalContainer: {
     width: Math.min(460, width * 0.92),
