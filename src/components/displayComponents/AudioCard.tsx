@@ -428,6 +428,9 @@ const AudioCard: React.FC<AudioCardOptions> = ({
     }
   }, [participant?.muted]);
 
+  // The wave stops with the card. Bars that are on the screen end by themselves; without this, a wave nobody sees goes on.
+  useEffect(() => () => resetWaveform(), []);
+
   /**
    * animateWaveform - Starts the animation for each waveform bar.
    */
