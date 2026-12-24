@@ -5017,7 +5017,8 @@ const MediasfuGeneric: React.FC<MediasfuGenericOptions> = ({
       leaving.current = setTimeout(() => {
         gone.current = true;
         roomName.current = ""; // the room's clock stops by this
-        if (!socket.current?.connected) return;
+        // Also while the connection is lost and being made again: a socket that is not told would come back.
+        if (!socket.current?.disconnect) return;
         left.current = true;
         closeAll.current();
       }, 0);
