@@ -22,7 +22,7 @@
 - **Clear hints while you build.** The console now says when the API key is missing or still a placeholder, when a room without our form was given nothing to start, and when the first page does not match the options.
 - **Explanations in your editor.** The package now ships the explanations of its options, functions and types.
 - **Every create is its own room.** Two hosts with the same name who start a room in the same minute no longer land in one room. When the connection drops before the answer arrives, trying again gives you the room that was already made, not a second one. For retries of your own, `createRoomOnMediaSFU` takes an optional `idempotencyKey`: the same key returns the same room for 24 hours.
-- Requires `mediasfu-shared` 1.9.0.
+- Requires `mediasfu-shared` 1.9.1.
 - **A call survives a longer gap in the network.** When the media connection is lost, the SDK now keeps trying to bring it back for up to ten minutes, instead of about 30 seconds. After about a minute the person sees "Connection lost. Others may not hear or see you. Reconnecting...", and "You are connected again." when it is back. Nobody has to join again.
 - **A recording can be paused while the camera or microphone is off.** Resuming still asks for it.
 - **A microphone, camera or screen turned on before the room is ready is no longer lost.** It is sent as soon as you are in, and shows as on only then. When it cannot be sent, you are told.
@@ -31,7 +31,7 @@
 - **Whoever changes their microphone stays audible** when they mute and unmute afterwards.
 - **While groups run, you go on hearing a translated speaker of your group.**
 - **With captions only, a translated speaker is heard in their own voice.**
-- **Translated audio now ends with translation,** and the speaker's own voice is heard again.
+- **When a speaker turns translation off, their translated voice ends** and their own voice is heard again.
 - **The host is heard in the main room** when groups are started a second time after the host had visited one.
 
 ## 2.12.0 — 2026-12-11
