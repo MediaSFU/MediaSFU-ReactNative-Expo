@@ -1,6 +1,6 @@
 {
   "name": "mediasfu-reactnative-expo",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": false,
   "main": "dist/main.js",
   "module": "dist/main.js",
@@ -160,7 +160,7 @@
     "socket.io-client": ">=4.8.0"
   },
   "dependencies": {
-    "mediasfu-shared": "^1.9.1",
+    "mediasfu-shared": "^1.9.2",
     "prop-types": "^15.8.1"
   },
   "devDependencies": {
